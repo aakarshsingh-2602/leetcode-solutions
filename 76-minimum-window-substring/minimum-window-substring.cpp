@@ -1,9 +1,9 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
-        vector<int> need(128,0);
+        vector<int> need(60,0);
         for(char c:t){
-            need[c]++;
+            need[c-'A']++;
         }
         if(s.empty()||t.empty()||s.size()<t.size()){
             return "";
@@ -14,10 +14,10 @@ public:
         int minLen=INT_MAX;
 
         while(right<s.size()){
-            if(need[s[right]]>0){
+            if(need[s[right]-'A']>0){
                 required--;
             }
-            need[s[right]]--;
+            need[s[right]-'A']--;
             right++;
 
             while(required==0){
@@ -26,8 +26,8 @@ public:
                     startIdx=left;
                 }
             
-                need[s[left]]++;
-                if(need[s[left]]>0)
+                need[s[left]-'A']++;
+                if(need[s[left]-'A']>0)
                 required++;
 
                 left++;
