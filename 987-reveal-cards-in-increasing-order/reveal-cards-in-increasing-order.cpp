@@ -15,10 +15,10 @@ public:
             result[q.front()]=num;
             q.pop();
 
-            if(!q.empty()){
+           
                 q.push(q.front());
                 q.pop();
-            }
+            
         }
         return result;
     }
